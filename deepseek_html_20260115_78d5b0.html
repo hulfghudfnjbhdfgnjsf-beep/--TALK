@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مراسلة - تطبيق التواصل</title>
+    <style>
+        :root {
+            --primary: #0088cc;
+            --primary-dark: #006699;
+            --secondary: #25D366;
+            --background: #f0f0f0;
+            --surface: #ffffff;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --border: #dddddd;
+            --error: #ff4444;
+            --success: #00C851;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Noto Sans Arabic', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-primary);
+            transition: var(--transition);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+        }
+
+        /* Screens */
+        .screen {
+            display: none;
+            background-color: var(--surface);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* App Header */
+        .app-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .app-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+        }
+
+        .app-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .app-subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: var(--transition);
+            background-color: white;
+            color: var(--text-primary);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 136, 204, 0.1);
+        }
+
+        .form-input.error {
+            border-color: var(--error);
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-input.error + .error-message {
+            display: block;
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 136, 204, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(0, 136, 204, 0.1);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #00a842;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        /* Links */
+        .link {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-secondary);
+        }
+
+        .link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Profile Screen */
+        .profile-info {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: rgba(0, 136, 204, 0.05);
+            border-radius: 15px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .profile-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--text-primary);
+        }
+
+        .profile-id {
+            color: var(--text-secondary);
+            font-size: 14px;
+            background-color: rgba(0, 0, 0, 0.05);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            direction: ltr;
+            font-family: monospace;
+        }
+
+        /* Warning Message */
+        .warning-box {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .warning-icon {
+            color: #ffc107;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        /* Contacts */
+        .contacts-list {
+            margin-bottom: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background-color: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .contact-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-name {
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .contact-phone {
+            color: var(--text-secondary);
+            font-size: 13px;
+            direction: ltr;
+            text-align: right;
+        }
+
+        .empty-contacts {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        /* Add Contact Form */
+        .add-contact-form {
+            background-color: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .add-contact-form.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .form-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .form-title {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .close-form {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-form:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        /* Verification */
+        .verification-note {
+            background-color: rgba(0, 136, 204, 0.05);
+            border: 1px solid var(--primary);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: var(--text-primary);
+        }
+
+        .verification-note ul {
+            margin-right: 20px;
+            margin-top: 10px;
+        }
+
+        .verification-note li {
+            margin-bottom: 5px;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Success Message */
+        .success-message {
+            text-align: center;
+            padding: 20px;
+            color: var(--success);
+            display: none;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+
+        .success-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        /* Lock Message */
+        .lock-message {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: white;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 2px solid var(--error);
+        }
+
+        .lock-icon {
+            font-size: 50px;
+            color: var(--error);
+            margin-bottom: 15px;
+        }
+
+        .lock-title {
+            color: var(--error);
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--surface);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .screen {
+                padding: 20px;
+            }
+            
+            .app-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Login Screen -->
+        <div class="screen active" id="login-screen">
+            <div class="app-header">
+                <div class="app-logo">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h1 class="app-title">مراسلة</h1>
+                <p class="app-subtitle">تطبيق التواصل الآمن</p>
+            </div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label class="form-label">البريد الإلكتروني</label>
+                    <input type="email" class="form-input" id="login-email" placeholder="example@email.com" required>
+                    <div class="error-message">البريد الإلكتروني غير صحيح</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">كلمة المرور</label>
+                    <input type="password" class="form-input" id="login-password" placeholder="أدخل كلمة المرور" required>
+                    <div class="error-message">كلمة المرور مطلوبة</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="login-btn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    تسجيل الدخول
+                </button>
+            </form>
+
+            <div class="link">
+                ليس لديك حساب؟ <a id="go-to-register">سجل الآن</a>
+            </div>
+        </div>
+
+        <!-- Register Screen -->
+        <div class="screen" id="register-screen">
+            <div class="app-header">
+                <div class="app-logo">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h1 class="app-title">إنشاء حساب جديد</h1>
+                <p class="app-subtitle">املأ البيانات للتسجيل</p>
+            </div>
+
+            <form id="register-form">
+                <div class="form-group">
+                    <label class="form-label">الاسم الكامل</label>
+                    <input type="text" class="form-input" id="register-name" placeholder="أحمد محمد" required>
+                    <div class="error-message">الاسم مطلوب (3 أحرف على الأقل)</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">البريد الإلكتروني</label>
+                    <input type="email" class="form-input" id="register-email" placeholder="example@email.com" required>
+                    <div class="error-message">البريد الإلكتروني غير صحيح</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">كلمة المرور</label>
+                    <input type="password" class="form-input" id="register-password" placeholder="كلمة مرور قوية" required>
+                    <div class="error-message">كلمة المرور يجب أن تكون 6 أحرف على الأقل</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">تأكيد كلمة المرور</label>
+                    <input type="password" class="form-input" id="register-confirm" placeholder="أعد كتابة كلمة المرور" required>
+                    <div class="error-message">كلمتا المرور غير متطابقتين</div>
+                </div>
+
+                <div class="verification-note">
+                    <strong>ملاحظة هامة:</strong>
+                    <ul>
+                        <li>يجب استخدام اسمك الحقيقي</li>
+                        <li>يجب أن يكون البريد الإلكتروني صالحاً</li>
+                        <li>ستحتاج لإضافة جهة اتصال حقيقية واحدة على الأقل</li>
+                    </ul>
+                </div>
+
+                <button type="submit" class="btn btn-success" id="register-btn">
+                    <i class="fas fa-user-check"></i>
+                    إنشاء الحساب
+                </button>
+            </form>
+
+            <div class="link">
+                لديك حساب بالفعل؟ <a id="go-to-login">سجل الدخول</a>
+            </div>
+        </div>
+
+        <!-- Profile Screen -->
+        <div class="screen" id="profile-screen">
+            <div class="app-header">
+                <div class="app-logo">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h1 class="app-title">ملفك الشخصي</h1>
+                <p class="app-subtitle">مرحباً بك في التطبيق</p>
+            </div>
+
+            <div class="profile-info">
+                <div class="profile-avatar" id="user-avatar">م</div>
+                <h2 class="profile-name" id="user-name">أحمد محمد</h2>
+                <div class="profile-id" id="user-id">ID: #USER123</div>
+            </div>
+
+            <div class="lock-message" id="lock-message">
+                <div class="lock-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h3 class="lock-title">التطبيق مقفل</h3>
+                <p>يجب إضافة جهة اتصال واحدة على الأقل قبل استخدام التطبيق</p>
+                <p style="margin-top: 10px; font-size: 13px; color: var(--text-secondary);">
+                    <i class="fas fa-info-circle"></i>
+                    لا يمكنك الخروج حتى تضيف جهة اتصال
+                </p>
+            </div>
+
+            <div class="warning-box" id="contacts-warning">
+                <div class="warning-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div>
+                    <strong>تنبيه مهم:</strong> يرجى إضافة جهات اتصال حقيقية فقط. 
+                    إضافة أشخاص غير حقيقيين قد يؤدي إلى تعليق حسابك.
+                </div>
+            </div>
+
+            <!-- Contacts List -->
+            <div class="contacts-list" id="contacts-list">
+                <!-- Contacts will be loaded here -->
+                <div class="empty-contacts" id="empty-contacts">
+                    <div class="empty-icon">
+                        <i class="fas fa-users-slash"></i>
+                    </div>
+                    <p>لا توجد جهات اتصال بعد</p>
+                    <p style="font-size: 13px; margin-top: 5px;">أضف جهة اتصال واحدة على الأقل لفتح التطبيق</p>
+                </div>
+            </div>
+
+            <!-- Add Contact Button -->
+            <button class="btn btn-primary" id="add-contact-btn">
+                <i class="fas fa-user-plus"></i>
+                إضافة جهة اتصال جديدة
+            </button>
+
+            <!-- Add Contact Form -->
+            <div class="add-contact-form" id="add-contact-form">
+                <div class="form-header">
+                    <div class="form-title">إضافة جهة اتصال</div>
+                    <button type="button" class="close-form" id="close-form-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label class="form-label">الاسم الكامل</label>
+                        <input type="text" class="form-input" id="contact-name" placeholder="اسم جهة الاتصال" required>
+                        <div class="error-message">الاسم مطلوب</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">رقم الهاتف</label>
+                        <input type="tel" class="form-input" id="contact-phone" placeholder="05xxxxxxxx" required>
+                        <div class="error-message">رقم الهاتف غير صحيح</div>
+                    </div>
+
+                    <div class="verification-note">
+                        <strong>تأكيد الهوية:</strong>
+                        <ul>
+                            <li>يجب أن يكون الاسم حقيقياً</li>
+                            <li>يجب أن يكون رقم الهاتف صالحاً</li>
+                            <li>سنتصل بالرقم للتحقق</li>
+                        </ul>
+                    </div>
+
+                    <button type="submit" class="btn btn-success" id="save-contact-btn">
+                        <i class="fas fa-check"></i>
+                        حفظ جهة الاتصال
+                    </button>
+                </form>
+            </div>
+
+            <!-- Loading -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>جاري التحقق من جهة الاتصال...</p>
+            </div>
+
+            <!-- Success Message -->
+            <div class="success-message" id="success-message">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>تمت الإضافة بنجاح!</h3>
+                <p>يمكنك الآن استخدام التطبيق</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // عناصر DOM
+        const loginScreen = document.getElementById('login-screen');
+        const registerScreen = document.getElementById('register-screen');
+        const profileScreen = document.getElementById('profile-screen');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const contactForm = document.getElementById('contact-form');
+        const contactsList = document.getElementById('contacts-list');
+        const emptyContacts = document.getElementById('empty-contacts');
+        const addContactForm = document.getElementById('add-contact-form');
+        const lockMessage = document.getElementById('lock-message');
+        const loading = document.getElementById('loading');
+        const successMessage = document.getElementById('success-message');
+        const userAvatar = document.getElementById('user-avatar');
+        const userName = document.getElementById('user-name');
+        const userId = document.getElementById('user-id');
+
+        // بيانات المستخدم
+        let currentUser = null;
+        let userContacts = [];
+
+        // تهيئة التطبيق
+        function initApp() {
+            // التحقق من وجود مستخدم مسجل
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                userContacts = JSON.parse(localStorage.getItem(`contacts_${currentUser.id}`) || '[]');
+                showProfileScreen();
+            }
+
+            // تعيين أحداث المستخدم
+            setupEventListeners();
+        }
+
+        // تعيين أحداث المستخدم
+        function setupEventListeners() {
+            // التنقل بين الشاشات
+            document.getElementById('go-to-register').addEventListener('click', showRegisterScreen);
+            document.getElementById('go-to-login').addEventListener('click', showLoginScreen);
+
+            // تسجيل الدخول
+            loginForm.addEventListener('submit', handleLogin);
+
+            // التسجيل
+            registerForm.addEventListener('submit', handleRegister);
+
+            // إضافة جهة اتصال
+            document.getElementById('add-contact-btn').addEventListener('click', () => {
+                addContactForm.classList.add('active');
+            });
+
+            document.getElementById('close-form-btn').addEventListener('click', () => {
+                addContactForm.classList.remove('active');
+                contactForm.reset();
+            });
+
+            // حفظ جهة اتصال
+            contactForm.addEventListener('submit', handleAddContact);
+
+            // التحقق من المدخلات في الوقت الحقيقي
+            setupInputValidation();
+        }
+
+        // إظهار شاشة التسجيل
+        function showRegisterScreen() {
+            loginScreen.classList.remove('active');
+            registerScreen.classList.add('active');
+            registerForm.reset();
+        }
+
+        // إظهار شاشة تسجيل الدخول
+        function showLoginScreen() {
+            registerScreen.classList.remove('active');
+            loginScreen.classList.add('active');
+            loginForm.reset();
+        }
+
+        // إظهار شاشة الملف الشخصي
+        function showProfileScreen() {
+            loginScreen.classList.remove('active');
+            registerScreen.classList.remove('active');
+            profileScreen.classList.add('active');
+
+            // تحديث بيانات المستخدم
+            if (currentUser) {
+                userAvatar.textContent = currentUser.name.charAt(0);
+                userName.textContent = currentUser.name;
+                userId.textContent = `ID: #${currentUser.id}`;
+            }
+
+            // تحديث قائمة جهات الاتصال
+            updateContactsList();
+
+            // التحقق من حالة القفل
+            checkLockStatus();
+        }
+
+        // معالجة تسجيل الدخول
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            // التحقق من البريد وكلمة المرور
+            if (!validateEmail(email)) {
+                showError('login-email', 'البريد الإلكتروني غير صحيح');
+                return;
+            }
+
+            if (password.length < 6) {
+                showError('login-password', 'كلمة المرور يجب أن تكون 6 أحرف على الأقل');
+                return;
+            }
+
+            // البحث عن المستخدم في التخزين المحلي
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (!user) {
+                alert('البريد الإلكتروني أو كلمة المرور غير صحيحة');
+                return;
+            }
+
+            // تسجيل دخول المستخدم
+            currentUser = user;
+            userContacts = JSON.parse(localStorage.getItem(`contacts_${currentUser.id}`) || '[]');
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+            showProfileScreen();
+        }
+
+        // معالجة التسجيل
+        function handleRegister(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('register-name').value.trim();
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm').value;
+
+            // التحقق من البيانات
+            if (name.length < 3) {
+                showError('register-name', 'الاسم يجب أن يكون 3 أحرف على الأقل');
+                return;
+            }
+
+            if (!validateEmail(email)) {
+                showError('register-email', 'البريد الإلكتروني غير صحيح');
+                return;
+            }
+
+            if (password.length < 6) {
+                showError('register-password', 'كلمة المرور يجب أن تكون 6 أحرف على الأقل');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showError('register-confirm', 'كلمتا المرور غير متطابقتين');
+                return;
+            }
+
+            // التحقق من عدم وجود حساب بنفس البريد
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            if (users.some(u => u.email === email)) {
+                alert('هذا البريد الإلكتروني مسجل بالفعل');
+                return;
+            }
+
+            // إنشاء معرف فريد للمستخدم
+            const userId = 'USER' + Date.now().toString().slice(-6);
+
+            // حفظ المستخدم الجديد
+            const newUser = {
+                id: userId,
+                name: name,
+                email: email,
+                password: password,
+                createdAt: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+
+            // تسجيل دخول المستخدم الجديد
+            currentUser = newUser;
+            userContacts = [];
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            localStorage.setItem(`contacts_${currentUser.id}`, JSON.stringify([]));
+
+            showProfileScreen();
+        }
+
+        // معالجة إضافة جهة اتصال
+        async function handleAddContact(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('contact-name').value.trim();
+            const phone = document.getElementById('contact-phone').value.trim();
+
+            // التحقق من البيانات
+            if (name.length < 2) {
+                showError('contact-name', 'الاسم يجب أن يكون حقيقياً');
+                return;
+            }
+
+            if (!validatePhone(phone)) {
+                showError('contact-phone', 'رقم الهاتف غير صحيح');
+                return;
+            }
+
+            // إظهار مؤشر التحميل
+            loading.classList.add('active');
+            addContactForm.classList.remove('active');
+
+            // محاكاة التحقق من جهة الاتصال (في الواقع، سيكون هنا اتصال بالخادم)
+            await new Promise(resolve => setTimeout(resolve, 2000));
+
+            // إنشاء جهة اتصال جديدة
+            const newContact = {
+                id: 'CONTACT' + Date.now().toString().slice(-6),
+                name: name,
+                phone: phone,
+                verified: true,
+                addedAt: new Date().toISOString()
+            };
+
+            // إضافة جهة الاتصال
+            userContacts.push(newContact);
+            localStorage.setItem(`contacts_${currentUser.id}`, JSON.stringify(userContacts));
+
+            // تحديث الواجهة
+            updateContactsList();
+            loading.classList.remove('active');
+            successMessage.classList.add('active');
+
+            // التحقق من حالة القفل
+            checkLockStatus();
+
+            // إخفاء رسالة النجاح بعد 3 ثواني
+            setTimeout(() => {
+                successMessage.classList.remove('active');
+                contactForm.reset();
+            }, 3000);
+        }
+
+        // تحديث قائمة جهات الاتصال
+        function updateContactsList() {
+            contactsList.innerHTML = '';
+
+            if (userContacts.length === 0) {
+                contactsList.appendChild(emptyContacts);
+                return;
+            }
+
+            userContacts.forEach(contact => {
+                const contactItem = document.createElement('div');
+                contactItem.className = 'contact-item';
+                
+                const firstLetter = contact.name.charAt(0).toUpperCase();
+                
+                contactItem.innerHTML = `
+                    <div class="contact-avatar">${firstLetter}</div>
+                    <div class="contact-info">
+                        <div class="contact-name">${contact.name}</div>
+                        <div class="contact-phone">${contact.phone}</div>
+                    </div>
+                    ${contact.verified ? 
+                        '<i class="fas fa-check-circle" style="color: var(--success); font-size: 18px;"></i>' : 
+                        '<i class="fas fa-clock" style="color: var(--warning); font-size: 18px;"></i>'}
+                `;
+
+                contactsList.appendChild(contactItem);
+            });
+        }
+
+        // التحقق من حالة القفل
+        function checkLockStatus() {
+            if (userContacts.length === 0) {
+                lockMessage.style.display = 'block';
+            } else {
+                lockMessage.style.display = 'none';
+            }
+        }
+
+        // التحقق من صحة البريد الإلكتروني
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // التحقق من صحة رقم الهاتف
+        function validatePhone(phone) {
+            const re = /^05\d{8}$/;
+            return re.test(phone);
+        }
+
+        // إظهار خطأ في حقل الإدخال
+        function showError(inputId, message) {
+            const input = document.getElementById(inputId);
+            const errorElement = input.nextElementSibling;
+            
+            input.classList.add('error');
+            errorElement.textContent = message;
+            
+            // إزالة الخطأ عند البدء بالكتابة
+            input.addEventListener('input', function() {
+                input.classList.remove('error');
+            }, { once: true });
+        }
+
+        // تعيين التحقق من المدخلات في الوقت الحقيقي
+        function setupInputValidation() {
+            const inputs = document.querySelectorAll('.form-input');
+            
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    if (this.value.trim() === '' && this.hasAttribute('required')) {
+                        this.classList.add('error');
+                    }
+                });
+                
+                input.addEventListener('input', function() {
+                    if (this.classList.contains('error')) {
+                        this.classList.remove('error');
+                    }
+                });
+            });
+        }
+
+        // بدء التطبيق عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
